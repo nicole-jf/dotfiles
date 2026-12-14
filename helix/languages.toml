@@ -4,3 +4,15 @@ language-servers = ["rust-analyzer"]
 
 [language-server.rust-analyzer.config]
 check.command = "clippy"
+
+[[language]]
+name="fluent"
+auto-format=true
+scope="source.ftl"
+file-types=["ftl"]
+roots=[]
+
+[[grammar]]
+name="fluent"
+source={git="https://github.com/projectfluent/tree-sitter-fluent", rev="9f0d60a542f210ce9c03ae8872f93e73b5a31740"}
+

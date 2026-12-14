@@ -12,6 +12,24 @@ end
 if test -z "$XDG_DATA_HOME"
     set -x XDG_DATA_HOME "$HOME/.local/share"
 end
+if test -z "$XDG_STATE_HOME"
+    set -x XDG_STATE_HOME "$HOME/.local/state"
+end
+
+if test -d "$HOME/.local/bin"
+    and not contains "$HOME/.local/bin" $PATH
+    fish_add_path --path --append "$HOME/.local/bin"
+end
+
+if test -d "$HOME/.cargo/bin"
+    and not contains "$HOME/.cargo/bin" $PATH
+    fish_add_path --path --append "$HOME/.cargo/bin"
+end
+
+if test -d "$HOME/.local/share/pipx/venvs"
+    and not contains "$HOME/.local/share/pipx/venvs"
+    fish_add_path --path --append "$HOME/.local/share/venvs"
+end
 
 if status is-interactive
     # Commands to run in interactive sessions can go here
@@ -31,21 +49,6 @@ if status is-interactive
     # Source abbreviations
     source "$__fish_config_dir/abbreviations.fish"
 
-    if test -d "$HOME/.local/bin"
-        and not contains "$HOME/.local/bin" $PATH
-        fish_add_path --path --append "$HOME/.local/bin"
-    end
-
-    if test -d "$HOME/.cargo/bin"
-        and not contains "$HOME/.cargo/bin" $PATH
-        fish_add_path --path --append "$HOME/.cargo/bin"
-    end
-
-    if test -d "$HOME/.local/share/pipx/venvs"
-        and not contains "$HOME/.local/share/pipx/venvs"
-        fish_add_path --path --append "$HOME/.local/share/venvs"
-    end
-
     # Extra padding because I like to use less with line numbers as my pager
     function _update_manwidth --on-variable COLUMNS
         set MANWIDTH $(math $COLUMNS -7)
@@ -61,6 +64,15 @@ if status is-interactive
         and not test screen = "$TERM" # check if not in screen
         # Attach session 0 if it exists, else create it
         command tmux new-session -A -s 0
+    end
+
+    alias bell "pw-play /usr/local/share/sounds/beep.wav &>/dev/null &; disown"
+
+    function on_fish_postexec --on-event fish_postexec
+        # echo $RING
+        # if test -n "$RING"
+        printf '\a' 2>/dev/null &
+        # end
     end
 
 end

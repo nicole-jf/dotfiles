@@ -1,5 +1,9 @@
 #!/bin/fish
-abbr --add update "sudo apt --update upgrade && flatpak update"
+abbr --add update "sudo apt -V --update full-upgrade && flatpak update"
+abbr --add apt-purge "apt remove --purge"
+abbr --add apt-autopurge "apt -V autoremove --purge"
+
+abbr --add ring "RING=yes"
 
 abbr --add qemu-network-fix "sudo virsh net-start default"
 
@@ -14,8 +18,9 @@ abbr --add .. --regex '^\.\.+$' --position command --function multicd
 abbr --add pyactivate --position command "source ./*/bin/activate.fish"
 
 # Just some shortcuts
-abbr --add py --position command "python3"
-abbr --add ed --position command "editor"
+abbr --add py --position command python3
+abbr --add py3 --position command python3
+abbr --add ed --position command editor
 
 # Tethering
 abbr --add tether "sudo ifconfig -a | grep -P -o -- 'enx[[:xdigit:]]*(?=:)' | sudo dhclient"

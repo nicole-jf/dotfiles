@@ -51,3 +51,8 @@ bindings = [
     {key = "Insert", mods = "Control", action = "ReceiveChar"}, # Pass it the process running
 ]
 
+[bell]
+command = {
+    program = "/usr/bin/pw-play",
+    args = ["--volume", "0.3", "/usr/local/share/sounds/beep.wav"]
+}

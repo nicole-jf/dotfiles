@@ -3,6 +3,9 @@ function fish_user_key_bindings
     #fish_hybrid_key_bindings # /usr/share/fish/functions/fish_hybrid_key_bindings.fish
     # Hybrid key bindings have been set in ~/.config/fish/conf.d/variables.fish instead
 
+    # I don't since when but it seems like now vim preset sets this to accept suggestion which is overriding the EMACS preset somehow, so I just gonna manually override it here
+    bind -M insert ctrl-n down-or-search
+
     bind -M insert ctrl-z fg
     # Insert key to toggle between insert and replace mode
     bind -M insert -m replace insert repaint-mode
